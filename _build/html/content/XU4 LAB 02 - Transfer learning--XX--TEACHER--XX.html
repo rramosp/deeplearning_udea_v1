@@ -1,0 +1,1488 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAB 4.2 - Transfer learning &#8212; Fundamentos de Deep Learning</title>
+    
+  <link rel="stylesheet" href="../_static/css/index.f658d18f9b420779cfdf24aa0a7e2d77.css">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    
+      
+  <link rel="stylesheet"
+    href="../_static/vendor/open-sans_all/1.44.1/index.css">
+  <link rel="stylesheet"
+    href="../_static/vendor/lato_latin-ext/1.44.1/index.css">
+
+    
+    <link rel="stylesheet" href="../_static/sphinx-book-theme.37f24b989f4638ff9c27c22dc7559d4f.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/panels-main.c949a650a448cc0ae9fd3441c0e17fb0.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/panels-variables.06eb56fa6e07937060861dad626602ad.css" />
+    
+  <link rel="preload" as="script" href="../_static/js/index.d3f166471bb80abb5163.js">
+
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../_static/togglebutton.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script >var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/sphinx-book-theme.7d483ff0a819d6edff12ce0b1ead3928.js"></script>
+    <script async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "processRefs": false, "processEnvironments": false}})</script>
+    <script async="async" src="https://unpkg.com/thebelab@latest/lib/index.js"></script>
+    <script >
+        const thebe_selector = ".thebe"
+        const thebe_selector_input = "pre"
+        const thebe_selector_output = ".output"
+    </script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="en" />
+
+
+
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="80">
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<div class="col-12 col-md-3 bd-sidebar site-navigation show" id="site-navigation">
+    
+        <div class="navbar-brand-box">
+<a class="navbar-brand text-wrap" href="../index.html">
+  
+  <img src="../_static/fudea.jpg" class="logo" alt="logo">
+  
+  
+  <h1 class="site-logo" id="site-title">Fundamentos de Deep Learning</h1>
+  
+</a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form>
+<nav class="bd-links" id="bd-docs-nav" aria-label="Main navigation">
+    <ul class="nav sidenav_l1">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../intro.html">
+   Welcome
+  </a>
+ </li>
+</ul>
+<ul class="nav sidenav_l1">
+ <li class="toctree-l1">
+  <a class="reference internal" href="M00.html">
+   Información 20211 - UdeA
+  </a>
+ </li>
+ <li class="toctree-l1 collapsible-parent">
+  <a class="reference internal" href="M01.html">
+   01 - INTRODUCTION
+  </a>
+  <ul class="collapse-ul">
+   <li class="toctree-l2">
+    <a class="reference internal" href="U1.01%20-%20DL%20Overview.html">
+     1.1 - DL Overview
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U1.02%20-%20Modelos%20derivados%20de%20los%20datos.html">
+     1.2 - Models derived from data
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U1.03%20-%20Como%20se%20disena%20un%20algoritmo%20de%20Machine%20Learning.html">
+     1.3 - ML algorithm design
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U1%20LAB%2001%20-%20WARMUP.html">
+     LAB 01.01 - WARM UP
+    </a>
+   </li>
+  </ul>
+  <i class="fas fa-chevron-down">
+  </i>
+ </li>
+ <li class="toctree-l1 collapsible-parent">
+  <a class="reference internal" href="M02.html">
+   02 - NEURAL NETWORKS
+  </a>
+  <ul class="collapse-ul">
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.01%20-%20The%20Perceptron.html">
+     2.1 - The Perceptron
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.02%20-%20The%20Multilayer%20Perceptron.html">
+     2.2 - The Multilayer Perceptron
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.03%20-%20Overfitting%20and%20regularization.html">
+     2.3 - Overfitting and regularization
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.04%20-%20Loss%20functions.html">
+     2.4 - Loss functions in Tensorflow
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.05%20-%20Network%20Architectures%20-%20Autoencoders.html">
+     2.5 - Autoencoders
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.06%20-%20Network%20Architectures%20-%20Multimodal%20information.html">
+     2.6 - Multimodal architectures
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.07%20-%20Vanishing%20gradients.html">
+     2.7 - Vanishing gradients
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2.08%20-%20Weights%20initialization.html">
+     2.8 - Weights initialization
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2%20LAB%2001%20-%20Customized%20loss%20functions%20and%20regularization.html">
+     LAB 2.1 - Customized loss function
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2%20LAB%2002%20-%20Autoencoders.html">
+     LAB 2.2 - Sparse Autoencoders
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2%20LAB%2003%20-%20Pairwise%20image%20classification.html">
+     LAB 2.3 - Pairwise classification
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U2%20LAB%2004%20-%20Model%20instrumentation%20and%20monitoring.html">
+     LAB 2.4 - Model instrumentation
+    </a>
+   </li>
+  </ul>
+  <i class="fas fa-chevron-down">
+  </i>
+ </li>
+ <li class="toctree-l1 collapsible-parent">
+  <a class="reference internal" href="M03.html">
+   03 - TENSORFLOW CORE
+  </a>
+  <ul class="collapse-ul">
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3.01%20-%20Simbolic%20computing%20for%20ML.html">
+     3.1 - Symbolic computing for ML
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3.02%20-%20TF%20for%20symbolic%20computing.html">
+     3.2 - TF symbolic engine
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3.03%20-%20Using%20tf.function.html">
+     3.3 - Using
+     <code class="docutils literal notranslate">
+      <span class="pre">
+       tf.function
+      </span>
+     </code>
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3.04%20-%20Batch%20Normalization.html">
+     3.4 - Batch normalization
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3%20LAB%2001%20-%20Tensorflow%20model%20subclassing.html">
+     LAB 3.1 - TF model subclassing
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U3%20LAB%2002%20-%20Low%20level%20Tensorflow.html">
+     LAB 3.2 - Low level
+     <code class="docutils literal notranslate">
+      <span class="pre">
+       tensorflow
+      </span>
+     </code>
+    </a>
+   </li>
+  </ul>
+  <i class="fas fa-chevron-down">
+  </i>
+ </li>
+ <li class="toctree-l1 collapsible-parent">
+  <a class="reference internal" href="M04.html">
+   04 - CONVOLUTIONAL NETWORKS
+  </a>
+  <ul class="collapse-ul">
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.01%20-%20Convolutions.html">
+     4.1 - Convolutions
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.02%20-%20Convolutional%20Neural%20Networks.html">
+     4.2 - CNNs
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.03%20-%20Dropout%2C%20pooling.html">
+     4.3 - Dropout, pooling
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.04%20-%20CNN%20Architectures.html">
+     4.4 - CNN Architectures
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.05%20-%20Transfer%20learning.html">
+     4.5 - Transfer learning
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.06%20-%20Object%20Detection.html">
+     4.6 - Object detection
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.07%20-%20Transposed%20convolutions.html">
+     4.7 - Transposed convolutions
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.08%20-%20UNet%20image%20segmentation.html">
+     <strong>
+      4.8
+     </strong>
+     - UNet Image segmentation
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4.09%20-%20Atrous%20convolutions.html">
+     4.9 - Atrous convolutions
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4%20LAB%2001%20-%20Convolutions.html">
+     LAB 4.1 - Convolutions
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4%20LAB%2002%20-%20Transfer%20Learning.html">
+     LAB 4.2 - Transfer learning
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4%20LAB%2003%20-%20Object%20Detection.html">
+     LAB 4.3 - Object detection
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U4%20LAB%2004%20-%20Semantic%20segmentation.html">
+     LAB 4.4 - Semantic segmentation
+    </a>
+   </li>
+  </ul>
+  <i class="fas fa-chevron-down">
+  </i>
+ </li>
+ <li class="toctree-l1 collapsible-parent">
+  <a class="reference internal" href="M05.html">
+   05 - SEQUENCE MODELS
+  </a>
+  <ul class="collapse-ul">
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.00%20-%20Intro%20time%20series.html">
+     5.0 Crossvalidation in time series
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.01%20-%20Recurrent%20Neural%20Networks.html">
+     5.1 Recurrent Neural Networks
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.02%20-%20Long%20Short%20Term%20Memory%20RNN.html">
+     5.2 LSTM and GRU
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.03%20-%20Truncated%20BPTT.html">
+     5.3 Truncated BPTT
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.04%20-%20Basic%20concepts%20of%20text%20processing.html">
+     5.4 Text processing
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.05%20-%20Sequences%20generation%20using%20LSTM.html">
+     5.5 Sequences generation
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.06%20-%20Bidirectional%20RNNs%20-%20Attention%20Model.html">
+     5.6 Bidirectional RNNs
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.07%20-%20ELMo%20-%20NER.html">
+     5.7 ELMo
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.08%20-%20Self-Attention%20-%20Transformer%20-%20BERT.html">
+     5.8 Transformer
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5.09%20-%20CNN-LSTM%20architectures.html">
+     5.9  CNN-LSTM architectures
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5%20LAB%2001%20-%20Multivariate%20time%20series%20prediction.html">
+     LAB 5.1 - Time series prediction
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5%20LAB%2002%20-%20Padding%2C%20Masking%20-%20Sentiment%20Analysis.html">
+     LAB 5.2 - Padding - Masking
+    </a>
+   </li>
+   <li class="toctree-l2">
+    <a class="reference internal" href="U5%20LAB%2003%20-%20Sentiment%20Analysis%20using%20BERT.html">
+     LAB 5.3 - Transformer - BERT
+    </a>
+   </li>
+  </ul>
+  <i class="fas fa-chevron-down">
+  </i>
+ </li>
+</ul>
+
+</nav> <!-- To handle the deprecated key -->
+
+<div class="navbar_extra_footer">
+  Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+</div>
+
+</div>
+
+
+          
+
+
+          
+<main class="col py-md-3 pl-md-4 bd-content overflow-auto" role="main">
+    
+    <div class="topbar container-xl fixed-top">
+    <div class="topbar-contents row">
+        <div class="col-12 col-md-3 bd-topbar-whitespace site-navigation show"></div>
+        <div class="col pl-md-4 topbar-main">
+            
+            <button id="navbar-toggler" class="navbar-toggler ml-0" type="button" data-toggle="collapse"
+                data-toggle="tooltip" data-placement="bottom" data-target=".site-navigation" aria-controls="navbar-menu"
+                aria-expanded="true" aria-label="Toggle navigation" aria-controls="site-navigation"
+                title="Toggle navigation" data-toggle="tooltip" data-placement="left">
+                <i class="fas fa-bars"></i>
+                <i class="fas fa-arrow-left"></i>
+                <i class="fas fa-arrow-up"></i>
+            </button>
+            
+            
+<div class="dropdown-buttons-trigger">
+    <button id="dropdown-buttons-trigger" class="btn btn-secondary topbarbtn" aria-label="Download this page"><i
+            class="fas fa-download"></i></button>
+
+    <div class="dropdown-buttons">
+        <!-- ipynb file if we had a myst markdown file -->
+        
+        <!-- Download raw file -->
+        <a class="dropdown-buttons" href="../_sources/content/XU4 LAB 02 - Transfer learning--XX--TEACHER--XX.ipynb"><button type="button"
+                class="btn btn-secondary topbarbtn" title="Download source file" data-toggle="tooltip"
+                data-placement="left">.ipynb</button></a>
+        <!-- Download PDF via print -->
+        <button type="button" id="download-print" class="btn btn-secondary topbarbtn" title="Print to PDF"
+            onClick="window.print()" data-toggle="tooltip" data-placement="left">.pdf</button>
+    </div>
+</div>
+
+            <!-- Source interaction buttons -->
+
+
+            <!-- Full screen (wrap in <a> to have style consistency -->
+            <a class="full-screen-button"><button type="button" class="btn btn-secondary topbarbtn" data-toggle="tooltip"
+                    data-placement="bottom" onclick="toggleFullScreen()" aria-label="Fullscreen mode"
+                    title="Fullscreen mode"><i
+                        class="fas fa-expand"></i></button></a>
+
+            <!-- Launch buttons -->
+
+<div class="dropdown-buttons-trigger">
+    <button id="dropdown-buttons-trigger" class="btn btn-secondary topbarbtn"
+        aria-label="Launch interactive content"><i class="fas fa-rocket"></i></button>
+    <div class="dropdown-buttons">
+        
+        
+        
+        <a class="colab-button" href="https://colab.research.google.com/github/rramosp/2021.deeplearning/blob/master/content/XU4 LAB 02 - Transfer learning--XX--TEACHER--XX.ipynb"><button type="button" class="btn btn-secondary topbarbtn"
+                title="Launch Colab" data-toggle="tooltip" data-placement="left"><img class="colab-button-logo"
+                    src="../_static/images/logo_colab.png"
+                    alt="Interact on Colab">Colab</button></a>
+        
+        
+    </div>
+</div>
+
+        </div>
+
+        <!-- Table of contents -->
+        <div class="d-none d-md-block col-md-2 bd-toc show">
+            
+        <div class="tocsection onthispage pt-5 pb-3">
+            <i class="fas fa-list"></i> Contents
+        </div>
+        <nav id="bd-toc-nav">
+            <ul class="nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-1-tensorflow-hub-for-classification">
+   TASK 1:
+   <code class="docutils literal notranslate">
+    <span class="pre">
+     tensorflow-hub
+    </span>
+   </code>
+   for classification
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-2-tensorflow-hub-for-feature-extraction">
+   TASK 2:
+   <code class="docutils literal notranslate">
+    <span class="pre">
+     tensorflow-hub
+    </span>
+   </code>
+   for feature extraction
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-3-image-similarity">
+   TASK 3: Image similarity
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-4-tensorflow-hub-custom-classification">
+   TASK 4:
+   <code class="docutils literal notranslate">
+    <span class="pre">
+     tensorflow-hub
+    </span>
+   </code>
+   custom classification
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-1-obtain-layer-output">
+   TASK 1: Obtain layer output
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-2-implement-batch-normalization">
+   TASK 2: Implement batch normalization
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#task-3-compute-the-hessian">
+   TASK 3: Compute the Hessian
+  </a>
+ </li>
+</ul>
+
+        </nav>
+        
+        </div>
+    </div>
+</div>
+    <div id="main-content" class="row">
+        <div class="col-12 col-md-9 pl-md-3 pr-md-0">
+        
+              <div>
+                
+  <div class="section" id="lab-4-2-transfer-learning">
+<h1>LAB 4.2 - Transfer learning<a class="headerlink" href="#lab-4-2-transfer-learning" title="Permalink to this headline">¶</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="ch">#!wget -nc --no-cache -O init.py -q https://raw.githubusercontent.com/rramosp/2021.deeplearning/main/content/init.py</span>
+<span class="kn">import</span> <span class="nn">init</span><span class="p">;</span> <span class="n">init</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">force_download</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">local.lib.rlxmoocapi</span> <span class="kn">import</span> <span class="n">submit</span><span class="p">,</span> <span class="n">session</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">student</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">login</span><span class="p">(</span> <span class="n">course_id</span><span class="o">=</span><span class="n">init</span><span class="o">.</span><span class="n">course_id</span><span class="p">,</span> <span class="n">lab_id</span><span class="o">=</span><span class="s2">&quot;L03.02&quot;</span> <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>username: ai_teacher
+password: ········
+using session UDEA
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Sequential</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras.layers</span> <span class="kn">import</span> <span class="n">Dense</span><span class="p">,</span> <span class="n">BatchNormalization</span>
+
+<span class="n">tf</span><span class="o">.</span><span class="n">__version__</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;2.4.1&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="section" id="task-1-tensorflow-hub-for-classification">
+<h2>TASK 1:  <code class="docutils literal notranslate"><span class="pre">tensorflow-hub</span></code> for classification<a class="headerlink" href="#task-1-tensorflow-hub-for-classification" title="Permalink to this headline">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.tensorflow.org/tutorials/images/transfer_learning_with_hub">https://www.tensorflow.org/tutorials/images/transfer_learning_with_hub</a></p></li>
+<li><p><a class="reference external" href="https://www.tensorflow.org/tutorials/images/transfer_learning">https://www.tensorflow.org/tutorials/images/transfer_learning</a></p></li>
+</ul>
+</div>
+<div class="section" id="task-2-tensorflow-hub-for-feature-extraction">
+<h2>TASK 2:  <code class="docutils literal notranslate"><span class="pre">tensorflow-hub</span></code> for feature extraction<a class="headerlink" href="#task-2-tensorflow-hub-for-feature-extraction" title="Permalink to this headline">¶</a></h2>
+<p>Extract features of images</p>
+</div>
+<div class="section" id="task-3-image-similarity">
+<h2>TASK 3: Image similarity<a class="headerlink" href="#task-3-image-similarity" title="Permalink to this headline">¶</a></h2>
+<p>use tensorflow hub features to compute image similarity</p>
+</div>
+<div class="section" id="task-4-tensorflow-hub-custom-classification">
+<h2>TASK 4: <code class="docutils literal notranslate"><span class="pre">tensorflow-hub</span></code> custom classification<a class="headerlink" href="#task-4-tensorflow-hub-custom-classification" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="task-1-obtain-layer-output">
+<h2>TASK 1: Obtain layer output<a class="headerlink" href="#task-1-obtain-layer-output" title="Permalink to this headline">¶</a></h2>
+<p><strong>COMPLETE</strong> the following function so that, when given a TF <code class="docutils literal notranslate"><span class="pre">model</span></code> and input  <code class="docutils literal notranslate"><span class="pre">X</span></code> returns the output of the model at layer <code class="docutils literal notranslate"><span class="pre">layer_name</span></code> when feeding <code class="docutils literal notranslate"><span class="pre">X</span></code> to the model.</p>
+<p>You <strong>MUST RETURN</strong> a <code class="docutils literal notranslate"><span class="pre">numpy</span></code> array, <strong>NOT</strong> a tensor.</p>
+<p><strong>HINT</strong>: Use the <a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/keras/Model"><code class="docutils literal notranslate"><span class="pre">tf.keras.Model</span></code></a> class like in the functional API with <code class="docutils literal notranslate"><span class="pre">outputs</span></code> from the desired layer.</p>
+<p><strong>CHALLENGE</strong>: Solve it with a single line of code (not counting the <code class="docutils literal notranslate"><span class="pre">import</span></code>)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="o">...</span> <span class="c1"># YOUR CODE HERE</span>
+    <span class="k">return</span> <span class="n">r</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>check your answer manually. With the following model and weights below you should get this answer:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>    &gt;&gt; output_at_layer(X, model, &quot;layer_A&quot;)
+    array([[0.91274303, 0.69886017, 0.8832942 ],
+           [0.9311633 , 0.7634138 , 0.8924969 ],
+           [0.85661894, 0.5696809 , 0.8091405 ],
+           [0.8952345 , 0.6803274 , 0.8326857 ]], dtype=float32)
+
+    &gt;&gt; output_at_layer(X, model, &quot;layer_B&quot;)
+    array([[0.87063193, 0.8240411 ],
+           [0.8774254 , 0.83376545],
+           [0.84875023, 0.7963983 ],
+           [0.86286545, 0.81590414]], dtype=float32)
+
+    &gt;&gt; output_at_layer(X, model, &quot;layer_C&quot;)
+    array([[0.8959839 , 0.65980244],
+           [0.9032545 , 0.66435313],
+           [0.8733646 , 0.646801  ],
+           [0.8883195 , 0.6559416 ]], dtype=float32)
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_model</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">n3</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_A&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;tanh&quot;</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_B&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_C&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.3336241</span> <span class="p">,</span> <span class="mf">0.26024526</span><span class="p">,</span> <span class="mf">0.37238857</span><span class="p">],</span>
+               <span class="p">[</span><span class="mf">0.6344426</span> <span class="p">,</span> <span class="mf">0.67660165</span><span class="p">,</span> <span class="mf">0.31070882</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+     <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.97280777</span><span class="p">,</span> <span class="mf">0.3447949</span> <span class="p">,</span> <span class="mf">0.91722184</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+     
+     <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.12999585</span><span class="p">,</span> <span class="mf">0.31851983</span><span class="p">],</span>
+               <span class="p">[</span><span class="mf">0.7763866</span> <span class="p">,</span> <span class="mf">0.8777575</span> <span class="p">],</span>
+               <span class="p">[</span><span class="mf">0.99977154</span><span class="p">,</span> <span class="mf">0.65771514</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+     <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.36222705</span><span class="p">,</span> <span class="mf">0.05885772</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+
+     <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.75918376</span><span class="p">,</span> <span class="mf">0.02541249</span><span class="p">],</span>
+               <span class="p">[</span><span class="mf">0.21730722</span><span class="p">,</span> <span class="mf">0.45021895</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+     <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.05594416</span><span class="p">,</span> <span class="mf">0.26667854</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)]</span>
+
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.9269997</span> <span class="p">,</span> <span class="mf">0.41239464</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.8461177</span> <span class="p">,</span> <span class="mf">0.64935404</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.27092433</span><span class="p">,</span> <span class="mf">0.34251866</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.22509325</span><span class="p">,</span> <span class="mf">0.6301328</span> <span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+
+<span class="n">model</span><span class="o">=</span><span class="n">get_model</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="s2">&quot;layer_A&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.91274303, 0.69886017, 0.8832942 ],
+       [0.9311633 , 0.7634138 , 0.8924969 ],
+       [0.85661894, 0.5696809 , 0.8091405 ],
+       [0.8952345 , 0.6803274 , 0.8326857 ]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># which corresponds to a tanh activation from the input data</span>
+<span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">+</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.912743  , 0.69886017, 0.88329417],
+       [0.9311634 , 0.7634138 , 0.89249694],
+       [0.8566189 , 0.5696809 , 0.8091404 ],
+       [0.89523464, 0.6803274 , 0.8326857 ]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="s2">&quot;layer_B&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.87063193, 0.8240411 ],
+       [0.8774254 , 0.83376545],
+       [0.84875023, 0.7963983 ],
+       [0.86286545, 0.81590414]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># which corresponds to a sigmoid activation from the output of layer A</span>
+<span class="n">sigm</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span>
+<span class="n">sigm</span><span class="p">(</span><span class="n">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="s2">&quot;layer_A&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">+</span><span class="n">w</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.870632  , 0.8240412 ],
+       [0.8774254 , 0.8337655 ],
+       [0.8487503 , 0.7963983 ],
+       [0.86286545, 0.81590414]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="s2">&quot;layer_C&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.8959839 , 0.6598024 ],
+       [0.90325445, 0.66435313],
+       [0.8733646 , 0.646801  ],
+       [0.8883195 , 0.6559416 ]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># which corresponds to a linear activation from the output of layer B</span>
+<span class="n">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="s2">&quot;layer_B&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span><span class="o">+</span><span class="n">w</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[0.8959839 , 0.65980244],
+       [0.9032545 , 0.66435313],
+       [0.8733646 , 0.646801  ],
+       [0.8883195 , 0.6559416 ]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">from</span> <span class="nn">local.lib.rlxmoocapi</span> <span class="kn">import</span> <span class="n">submit</span><span class="p">,</span> <span class="n">session</span>
+<span class="n">teacher</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">login</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>username: ai_teacher
+password: ········
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="k">def</span> <span class="nf">output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span>
+    <span class="k">return</span> <span class="n">Model</span><span class="p">(</span><span class="n">inputs</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span><span class="o">.</span><span class="n">output</span><span class="p">)(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER DEFINEGRADER</span>
+<span class="k">def</span> <span class="nf">grader_01</span><span class="p">(</span><span class="n">functions</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">caller_userid</span><span class="p">):</span>
+    <span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>    
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Sequential</span>
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.layers</span> <span class="kn">import</span> <span class="n">Dense</span>
+    <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+    
+    <span class="c1"># retrieve definitions</span>
+    <span class="n">namespace</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">functions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">exec</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">namespace</span><span class="p">)</span>
+
+    <span class="n">s_output_at_layer</span> <span class="o">=</span> <span class="n">namespace</span><span class="p">[</span><span class="s1">&#39;output_at_layer&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">get_model_str</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">print_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">s</span>
+
+    <span class="k">def</span> <span class="nf">t_output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">):</span>
+        <span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span>
+        <span class="k">return</span> <span class="n">Model</span><span class="p">(</span><span class="n">inputs</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">get_layer</span><span class="p">(</span><span class="n">layer_name</span><span class="p">)</span><span class="o">.</span><span class="n">output</span><span class="p">)(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>    
+    
+    <span class="k">def</span> <span class="nf">get_model</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">n3</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_AA&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;tanh&quot;</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_BB&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">))</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_CC&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">model</span>        
+    
+    <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;testing your code with 100 random calls&lt;br/&gt;&quot;</span>
+    
+    <span class="n">error</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        
+        <span class="n">n1</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">n3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="o">-</span><span class="mf">0.5</span>
+        
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">n3</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">i</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="o">-.</span><span class="mi">5</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">()])</span>
+        <span class="k">for</span> <span class="n">layer_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;layer_AA&#39;</span><span class="p">,</span> <span class="s1">&#39;layer_BB&#39;</span><span class="p">,</span> <span class="s1">&#39;layer_CC&#39;</span><span class="p">]:</span>
+            <span class="n">t_output</span> <span class="o">=</span> <span class="n">t_output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">)</span>
+            <span class="n">s_output</span> <span class="o">=</span> <span class="n">s_output_at_layer</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">layer_name</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s_output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+                <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;expected numpy array at layer &lt;tt&gt;</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&lt;/tt&gt; but got </span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">t_output</span><span class="p">,</span> <span class="n">s_output</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+                <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;at layer &lt;tt&gt;</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="s2">&lt;/tt&gt; expected output &lt;pre&gt;</span><span class="si">{</span><span class="n">t_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+                <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;but got &lt;pre&gt;</span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+                <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+                
+        <span class="k">if</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;p/&gt;with model &lt;pre&gt;&quot;</span><span class="o">+</span><span class="n">get_model_str</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;&lt;/pre&gt;&quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;and weights&quot;</span>
+            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">():</span>
+                <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;pre&gt;</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+                
+            <span class="k">break</span>
+            
+    <span class="k">if</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;incorrect answer&lt;/b&gt;&lt;p/&gt;&quot;</span><span class="o">+</span><span class="n">msg</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">5</span><span class="p">,</span> <span class="n">msg</span><span class="o">+</span><span class="s1">&#39;&lt;b&gt;correct&lt;/b&gt;&#39;</span>
+    
+<span class="n">source_functions_names_01</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;output_at_layer&#39;</span><span class="p">]</span>
+<span class="n">source_variables_names_01</span> <span class="o">=</span> <span class="p">[]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">run_grader_locally</span><span class="p">(</span><span class="s2">&quot;grader_01&quot;</span><span class="p">,</span> <span class="n">source_functions_names_01</span><span class="p">,</span> <span class="n">source_variables_names_01</span><span class="p">,</span> <span class="nb">locals</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><h1>grade: <font color='red'>5</font></h1><hr><h1>grader message</h1><hr/>testing your code with 100 random calls<br/><b>correct</b></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER SETGRADER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">set_grader</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">course_id</span><span class="p">,</span> <span class="s2">&quot;L03.02&quot;</span><span class="p">,</span> <span class="s1">&#39;T1&#39;</span><span class="p">,</span>
+                  <span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">grader_01</span><span class="p">),</span> <span class="s1">&#39;grader_01&#39;</span><span class="p">,</span>
+                  <span class="n">source_functions_names_01</span><span class="p">,</span> <span class="n">source_variables_names_01</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Registra tu solución en linea</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">student</span><span class="o">.</span><span class="n">submit_task</span><span class="p">(</span><span class="n">namespace</span><span class="o">=</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">task_id</span><span class="o">=</span><span class="s1">&#39;T1&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<b>T1 submitted.</b> <b><font color="blue">your grade is 5</font></b> 
+<p/><pre>----- grader message -------</pre>testing your code with 100 random calls<br/><b>correct</b><pre>----------------------------</pre>
+<p/><p/>
+<div style="font-size:10px"><b>SUBMISSION CODE</b> +YsyaGq7aXAmb1G3dFu76TdgFyupkiuozZRwa0+RPPYBG7RurRAphFRs1pmWYlyj2cln/tG1OOgcHq2ysFyFaMqaaxCs/1bvKR7/M6PUkETM1Qr5mcuYbVsNNMpTsY2A</div>
+</div></div>
+</div>
+</div>
+<div class="section" id="task-2-implement-batch-normalization">
+<h2>TASK 2: Implement batch normalization<a class="headerlink" href="#task-2-implement-batch-normalization" title="Permalink to this headline">¶</a></h2>
+<p>Observe how we create a <strong>ONE LAYER</strong> model with <strong>TANH</strong> activation and batch normalization</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_model</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_A&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;tanh&quot;</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="n">input_dim</span><span class="p">))</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BatchNormalization</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">model</span>    
+</pre></div>
+</div>
+</div>
+</div>
+<p>we manually initialize it with random weights and apply it to some random input</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## KEEPOUTPUT</span>
+<span class="n">input_dim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">+</span><span class="mi">5</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span><span class="n">input_dim</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;input_dim&quot;</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">,</span> <span class="s2">&quot;, n&quot;</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>input_dim 4 , n 5
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## KEEPOUTPUT</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">()])</span>
+<span class="n">model</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[1.080421  , 0.9186753 , 1.4783407 , 0.5158316 , 0.7339326 ],
+       [1.047442  , 0.8679704 , 1.4229709 , 0.51811504, 0.6608341 ],
+       [1.0745426 , 0.90660375, 1.4581381 , 0.5141438 , 0.73286605],
+       [1.0549638 , 0.88741153, 1.3028177 , 0.48024043, 0.66753477],
+       [1.0836991 , 0.90194285, 1.5070624 , 0.5117415 , 0.7579496 ],
+       [1.0492579 , 0.88168395, 1.3504746 , 0.5018039 , 0.6871215 ]],
+      dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<p>and we can extract the weights of the dense layer and the batch normalization layer</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## KEEPOUTPUT</span>
+<span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">()</span>
+<span class="n">W</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">beta</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">moving_mean</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">moving_var</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>((4, 5), (5,), (5,), (5,), (5,))
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>COMPLETE</strong> the following function <strong>WITHOUT USING TENSORFLOW</strong> such that you get the same output as the model above, given the input and the weights.</p>
+<p>In specific, the Dense layer output must be</p>
+<div class="math notranslate nohighlight">
+\[A = \text{tanh}(XW+b)\]</div>
+<p>And the batch normalization layer after that output is</p>
+<div class="math notranslate nohighlight">
+\[\frac{A-m_\mu}{\sqrt{m_\sigma+\varepsilon}}\gamma + \beta\]</div>
+<p>You <strong>MUST RETURN</strong> a <code class="docutils literal notranslate"><span class="pre">numpy</span></code> array, <strong>NOT</strong> a tensor.</p>
+<p><strong>CHALLENGE</strong>: Solve it with one single line of Python code.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">apply_model</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="o">...</span> <span class="c1"># YOUR CODE HERE</span>
+    <span class="k">return</span> <span class="n">r</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>check manually your code, the output should be the same as above.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">apply_model</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[1.0804211 , 0.9186753 , 1.4783407 , 0.5158316 , 0.7339326 ],
+       [1.047442  , 0.8679704 , 1.4229708 , 0.5181151 , 0.6608341 ],
+       [1.0745426 , 0.9066037 , 1.4581381 , 0.5141438 , 0.7328661 ],
+       [1.0549637 , 0.88741153, 1.3028177 , 0.48024046, 0.6675348 ],
+       [1.0836991 , 0.90194285, 1.5070624 , 0.5117415 , 0.7579496 ],
+       [1.049258  , 0.88168395, 1.3504746 , 0.5018039 , 0.6871215 ]],
+      dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">from</span> <span class="nn">local.lib.rlxmoocapi</span> <span class="kn">import</span> <span class="n">submit</span><span class="p">,</span> <span class="n">session</span>
+<span class="n">teacher</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">login</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>username: ai_teacher
+password: ········
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="k">def</span> <span class="nf">apply_model</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">W</span><span class="p">)</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">-</span><span class="n">moving_mean</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">moving_var</span><span class="o">+</span><span class="n">epsilon</span><span class="p">))</span><span class="o">*</span><span class="n">gamma</span><span class="o">+</span><span class="n">beta</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER DEFINEGRADER</span>
+<span class="k">def</span> <span class="nf">grader_02</span><span class="p">(</span><span class="n">functions</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">caller_userid</span><span class="p">):</span>
+
+    <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+    
+    <span class="c1"># retrieve definitions</span>
+    <span class="n">namespace</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">functions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">&quot;tensorflow&quot;</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;INCORRECT&lt;/b&gt; cannot use &lt;tt&gt;tensorflow&lt;/tt&gt;&quot;</span>
+        <span class="n">exec</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">namespace</span><span class="p">)</span>
+
+    <span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>            
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.models</span> <span class="kn">import</span> <span class="n">Model</span><span class="p">,</span> <span class="n">Sequential</span>
+    <span class="kn">from</span> <span class="nn">tensorflow.keras.layers</span> <span class="kn">import</span> <span class="n">Dense</span><span class="p">,</span> <span class="n">BatchNormalization</span>
+    
+    <span class="n">s_apply_model</span> <span class="o">=</span> <span class="n">namespace</span><span class="p">[</span><span class="s1">&#39;apply_model&#39;</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">get_model_str</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">print_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">s</span>
+    
+    <span class="k">def</span> <span class="nf">get_model</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Sequential</span><span class="p">()</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Dense</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;layer_A&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;tanh&quot;</span><span class="p">,</span> <span class="n">input_dim</span><span class="o">=</span><span class="n">input_dim</span><span class="p">))</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">BatchNormalization</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;batch_norm&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">model</span>      
+        
+        
+    <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;testing your code with 100 random calls&lt;br/&gt;&quot;</span>
+    
+    <span class="n">error</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        <span class="n">input_dim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">+</span><span class="mi">5</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span><span class="n">input_dim</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>        
+        <span class="n">model</span> <span class="o">=</span> <span class="n">get_model</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">set_weights</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">()])</span>
+        <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">()</span>
+
+        <span class="n">t_output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>        
+        <span class="n">s_output</span> <span class="o">=</span> <span class="n">s_apply_model</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">moving_mean</span><span class="p">,</span> <span class="n">moving_var</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s_output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;expected numpy array but got </span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">t_output</span><span class="p">,</span> <span class="n">s_output</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;expected output &lt;pre&gt;</span><span class="si">{</span><span class="n">t_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;but got &lt;pre&gt;</span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+            <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+                
+    <span class="k">if</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;p/&gt;with model &lt;pre&gt;&quot;</span><span class="o">+</span><span class="n">get_model_str</span><span class="p">(</span><span class="n">model</span><span class="p">)</span><span class="o">+</span><span class="s2">&quot;&lt;/pre&gt;&quot;</span>
+        <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;and weights&quot;</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">get_weights</span><span class="p">():</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;pre&gt;</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+
+        <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;incorrect answer&lt;/b&gt;&lt;p/&gt;&quot;</span><span class="o">+</span><span class="n">msg</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">5</span><span class="p">,</span> <span class="n">msg</span><span class="o">+</span><span class="s1">&#39;&lt;b&gt;correct&lt;/b&gt;&#39;</span>
+    
+<span class="n">source_functions_names_02</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;apply_model&#39;</span><span class="p">]</span>
+<span class="n">source_variables_names_02</span> <span class="o">=</span> <span class="p">[]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">run_grader_locally</span><span class="p">(</span><span class="s2">&quot;grader_02&quot;</span><span class="p">,</span> <span class="n">source_functions_names_02</span><span class="p">,</span> <span class="n">source_variables_names_02</span><span class="p">,</span> <span class="nb">locals</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><h1>grade: <font color='red'>5</font></h1><hr><h1>grader message</h1><hr/>testing your code with 100 random calls<br/><b>correct</b></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER SETGRADER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">set_grader</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">course_id</span><span class="p">,</span> <span class="s2">&quot;L03.02&quot;</span><span class="p">,</span> <span class="s1">&#39;T2&#39;</span><span class="p">,</span>
+                  <span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">grader_02</span><span class="p">),</span> <span class="s1">&#39;grader_02&#39;</span><span class="p">,</span>
+                  <span class="n">source_functions_names_02</span><span class="p">,</span> <span class="n">source_variables_names_02</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Registra tu solución en linea</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">student</span><span class="o">.</span><span class="n">submit_task</span><span class="p">(</span><span class="n">namespace</span><span class="o">=</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">task_id</span><span class="o">=</span><span class="s1">&#39;T2&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<b>T2 submitted.</b> <b><font color="blue">your grade is 5</font></b> 
+<p/><pre>----- grader message -------</pre>testing your code with 100 random calls<br/><b>correct</b><pre>----------------------------</pre>
+<p/><p/>
+<div style="font-size:10px"><b>SUBMISSION CODE</b> blNGX0BZrd2RLLKVpD/BhNSPNpMHttu97FvrvzrvL/00whTEfAdijiNi32KYsIgFKV48EYGQdGmIob/1lrJAjs/y3yXRgzqlPWM2pYCCmz6pXb9d+Jrd/KCQbFXieFtd</div>
+</div></div>
+</div>
+</div>
+<div class="section" id="task-3-compute-the-hessian">
+<h2>TASK 3: Compute the Hessian<a class="headerlink" href="#task-3-compute-the-hessian" title="Permalink to this headline">¶</a></h2>
+<p>Complete the function below so that computes the Hessian of a function with respect to a set of variables. Remember that the Hessian is the matrix with all combinations of double partial derivatives. See <a class="reference external" href="https://en.wikipedia.org/wiki/Hessian_matrix">https://en.wikipedia.org/wiki/Hessian_matrix</a></p>
+<p>The arguments for your code below:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expression_fn</span></code>: is a Python function that, when executed, will return a Tensor depending on the variables in <code class="docutils literal notranslate"><span class="pre">svars</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">svars</span></code>: a list of <span class="math notranslate nohighlight">\(n\)</span> <code class="docutils literal notranslate"><span class="pre">tf.Variable</span></code>s against which  the derivatives are to be taken.</p></li>
+</ul>
+<p>The result:</p>
+<ul class="simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">numpy</span></code> array of dimension <span class="math notranslate nohighlight">\(n\times n\)</span>, containing in each position the value of the corresponding double derivative evaluated with the value attached to each variable in <code class="docutils literal notranslate"><span class="pre">svars</span></code>.</p></li>
+</ul>
+<p>See the example call below to understand what you have to produce.</p>
+<p><strong>NOTE</strong>: Observe that <code class="docutils literal notranslate"><span class="pre">expression_fn</span></code> is a function that you <strong>must call</strong> inside some <code class="docutils literal notranslate"><span class="pre">GradientTape</span></code> to obtain the expresion. This needs to be done this way because <code class="docutils literal notranslate"><span class="pre">GradientTape</span></code> needs to <em>watch</em> how expressions are built to be able to access the computational graph and compute the gradient. This is a technique which is very often used in Tensorflow.</p>
+<p><strong>WARN</strong>: You cannot use <code class="docutils literal notranslate"><span class="pre">tf.hessian</span></code> or <code class="docutils literal notranslate"><span class="pre">GradientTape.jacobian</span></code> or <code class="docutils literal notranslate"><span class="pre">sympy</span></code>. Do not use the name <code class="docutils literal notranslate"><span class="pre">hessian</span></code> to name any variable within your code.</p>
+<p><strong>HINT 1</strong>: use a <code class="docutils literal notranslate"><span class="pre">GradientTape</span></code> inside another <code class="docutils literal notranslate"><span class="pre">GradientTape</span></code>.</p>
+<p><strong>HINT 2</strong>: use <code class="docutils literal notranslate"><span class="pre">unconnected_gradients=tf.UnconnectedGradients.ZERO</span></code> as argument to <code class="docutils literal notranslate"><span class="pre">GradientTape.gradient</span></code> to have the variables not participating in an expresion result in gradient zero. For instance with <span class="math notranslate nohighlight">\(f=xy\)</span>, we have <span class="math notranslate nohighlight">\(\frac{\partial f}{\partial y\partial y}=0\)</span>, since <span class="math notranslate nohighlight">\(\frac{\partial f}{\partial y}=1\)</span>. Or if we have <span class="math notranslate nohighlight">\(f=x\)</span> we have <span class="math notranslate nohighlight">\(\frac{\partial f}{\partial y\partial x}=0\)</span>, since <span class="math notranslate nohighlight">\(\frac{\partial f}{\partial y}=0\)</span>. If you do not include this argument, Tensorflow will return these values as <code class="docutils literal notranslate"><span class="pre">None</span></code> and you would have to fix them later.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_double_derivatives</span><span class="p">(</span><span class="n">expression_fn</span><span class="p">,</span><span class="n">svars</span><span class="p">):</span>
+    <span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
+    
+    <span class="n">result</span> <span class="o">=</span> <span class="o">...</span> 
+    
+    <span class="k">return</span> <span class="n">result</span>
+    
+</pre></div>
+</div>
+</div>
+</div>
+<p>check your code. The following expression</p>
+<div class="math notranslate nohighlight">
+\[f = 2xy^2 + 3x\cos{y}\]</div>
+<p>has as first derivatives:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial x} = 2y^2 +3\cos{y}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial y} = 4xy - 3x\sin{y}\)</span></p></li>
+</ul>
+<p>and as second derivatives:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial x \partial x} = 0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial x \partial y} = 4y - 3\sin{y}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial y \partial x} = 4y - 3\sin{y}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{\partial f }{\partial y \partial y} = 4x - 3x\cos{y}\)</span></p></li>
+</ul>
+<p>which, when evaluated at <span class="math notranslate nohighlight">\(x=2\)</span> and <span class="math notranslate nohighlight">\(y=-3\)</span> yields</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[[  0     ,  -11.58],
+ [ -11.58 ,   13.94]]
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">expr</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="n">tf</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">get_double_derivatives</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[  0.      , -11.57664 ],
+       [-11.57664 ,  13.939955]], dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">from</span> <span class="nn">local.lib.rlxmoocapi</span> <span class="kn">import</span> <span class="n">submit</span><span class="p">,</span> <span class="n">session</span>
+<span class="n">teacher</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">endpoint</span><span class="p">)</span><span class="o">.</span><span class="n">login</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>username: ai_teacher
+password: ········
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="k">def</span> <span class="nf">get_double_derivatives</span><span class="p">(</span><span class="n">expression_fn</span><span class="p">,</span><span class="n">svars</span><span class="p">):</span>
+    <span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
+    <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">(</span><span class="n">persistent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">t1</span><span class="p">:</span>
+    
+        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">t2</span><span class="p">:</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">expression_fn</span><span class="p">()</span>
+
+        <span class="n">grads</span> <span class="o">=</span> <span class="n">t2</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">svars</span><span class="p">,</span> <span class="n">unconnected_gradients</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">UnconnectedGradients</span><span class="o">.</span><span class="n">ZERO</span><span class="p">)</span>
+    
+    <span class="n">hess</span> <span class="o">=</span> <span class="p">[</span><span class="n">t1</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">svars</span><span class="p">,</span><span class="n">unconnected_gradients</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">UnconnectedGradients</span><span class="o">.</span><span class="n">ZERO</span><span class="p">)</span> \
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">grads</span><span class="p">]</span>
+        
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">hess</span><span class="p">]</span>
+    
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER DEFINEGRADER</span>
+<span class="k">def</span> <span class="nf">grader_03</span><span class="p">(</span><span class="n">functions</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">caller_userid</span><span class="p">):</span>
+
+    <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+    
+    <span class="c1"># retrieve definitions</span>
+    <span class="n">namespace</span> <span class="o">=</span> <span class="nb">locals</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">functions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">&quot;hessian&quot;</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;INCORRECT&lt;/b&gt; cannot use &lt;tt&gt;tf.hessian&lt;/tt&gt;&quot;</span>
+        <span class="k">if</span> <span class="s2">&quot;jacobian&quot;</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;INCORRECT&lt;/b&gt; cannot use &lt;tt&gt;GradientTape.jacobian&lt;/tt&gt;&quot;</span>
+        <span class="k">if</span> <span class="s2">&quot;sympy&quot;</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;INCORRECT&lt;/b&gt; cannot use &lt;tt&gt;sympy&lt;/tt&gt;&quot;</span>
+        <span class="n">exec</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">namespace</span><span class="p">)</span>
+
+    <span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>            
+    
+    <span class="n">s_get_double_derivatives</span> <span class="o">=</span> <span class="n">namespace</span><span class="p">[</span><span class="s1">&#39;get_double_derivatives&#39;</span><span class="p">]</span>    
+    
+    <span class="k">def</span> <span class="nf">t_get_double_derivatives</span><span class="p">(</span><span class="n">expression_fn</span><span class="p">,</span><span class="n">svars</span><span class="p">):</span>
+
+        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">(</span><span class="n">persistent</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">t1</span><span class="p">:</span>
+
+            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">GradientTape</span><span class="p">()</span> <span class="k">as</span> <span class="n">t2</span><span class="p">:</span>
+                <span class="n">e</span> <span class="o">=</span> <span class="n">expression_fn</span><span class="p">()</span>
+                
+            <span class="n">grads</span> <span class="o">=</span> <span class="n">t2</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">svars</span><span class="p">,</span> <span class="n">unconnected_gradients</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">UnconnectedGradients</span><span class="o">.</span><span class="n">ZERO</span><span class="p">)</span>
+
+        <span class="n">hess</span> <span class="o">=</span> <span class="p">[</span><span class="n">t1</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">svars</span><span class="p">,</span><span class="n">unconnected_gradients</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">UnconnectedGradients</span><span class="o">.</span><span class="n">ZERO</span><span class="p">)</span> \
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">grads</span><span class="p">]</span>
+
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">hess</span><span class="p">]</span>    
+    
+        
+    <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;testing your code with 100 random calls&lt;br/&gt;&quot;</span>
+    
+    <span class="n">error</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+        
+        <span class="n">expr_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">*x**</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span><span class="si">}</span><span class="s1">*y**</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span><span class="si">}</span><span class="s1">+&#39;</span> <span class="o">+</span> \
+                      <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">&#39;tf.cos(x)*y&#39;</span><span class="p">,</span><span class="s1">&#39;tf.tanh(y)*tf.sin(x)&#39;</span><span class="p">,</span> <span class="s1">&#39;y*tf.sigmoid(x)&#39;</span><span class="p">])</span> <span class="o">+</span> <span class="s2">&quot;+x*tf.cos(z)*z**2&quot;</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span><span class="o">*</span><span class="mi">1</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span><span class="o">*</span><span class="mi">1</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span><span class="o">*</span><span class="mi">1</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">globs</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span>
+        <span class="n">globs</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="n">globs</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span>
+        <span class="n">globs</span><span class="p">[</span><span class="s1">&#39;z&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span>
+        <span class="n">expr</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="nb">eval</span><span class="p">(</span><span class="n">expr_str</span><span class="p">)</span>
+        <span class="n">t_output</span> <span class="o">=</span> <span class="n">t_get_double_derivatives</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">])</span> 
+        <span class="n">s_output</span> <span class="o">=</span> <span class="n">s_get_double_derivatives</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">])</span> 
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s_output</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;expected numpy array but got </span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">t_output</span><span class="p">,</span> <span class="n">s_output</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;expected output &lt;pre&gt;</span><span class="si">{</span><span class="n">t_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+            <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;but got &lt;pre&gt;</span><span class="si">{</span><span class="n">s_output</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&quot;</span>
+            <span class="n">error</span><span class="o">=</span><span class="kc">True</span><span class="p">;</span> <span class="k">break</span>
+                
+    <span class="k">if</span> <span class="n">error</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;&lt;p/&gt;with expression &lt;tt&gt;</span><span class="si">{</span><span class="n">expr_str</span><span class="si">}</span><span class="s2">&lt;/tt&gt;&quot;</span>
+        <span class="n">msg</span> <span class="o">+=</span> <span class="s2">&quot;&lt;br/&gt;and vars &lt;tt&gt;[x,y,z] = &quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">([</span><span class="n">i</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">]])</span> <span class="o">+</span> <span class="s1">&#39;&lt;/tt&gt;&#39;</span>
+        <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;&lt;b&gt;incorrect answer&lt;/b&gt;&lt;p/&gt;&quot;</span><span class="o">+</span><span class="n">msg</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">5</span><span class="p">,</span> <span class="n">msg</span><span class="o">+</span><span class="s1">&#39;&lt;b&gt;correct&lt;/b&gt;&#39;</span>
+    
+<span class="n">source_functions_names_03</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;get_double_derivatives&#39;</span><span class="p">]</span>
+<span class="n">source_variables_names_03</span> <span class="o">=</span> <span class="p">[]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">run_grader_locally</span><span class="p">(</span><span class="s2">&quot;grader_03&quot;</span><span class="p">,</span> <span class="n">source_functions_names_03</span><span class="p">,</span> <span class="n">source_variables_names_03</span><span class="p">,</span> <span class="nb">locals</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><h1>grade: <font color='red'>5</font></h1><hr><h1>grader message</h1><hr/>testing your code with 100 random calls<br/><b>correct</b></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER SETGRADER</span>
+<span class="kn">import</span> <span class="nn">inspect</span>
+<span class="n">teacher</span><span class="o">.</span><span class="n">set_grader</span><span class="p">(</span><span class="n">init</span><span class="o">.</span><span class="n">course_id</span><span class="p">,</span> <span class="s2">&quot;L03.02&quot;</span><span class="p">,</span> <span class="s1">&#39;T3&#39;</span><span class="p">,</span>
+                  <span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">grader_03</span><span class="p">),</span> <span class="s1">&#39;grader_03&#39;</span><span class="p">,</span>
+                  <span class="n">source_functions_names_03</span><span class="p">,</span> <span class="n">source_variables_names_03</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Registra tu solución en linea</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">student</span><span class="o">.</span><span class="n">submit_task</span><span class="p">(</span><span class="n">namespace</span><span class="o">=</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">task_id</span><span class="o">=</span><span class="s1">&#39;T3&#39;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>error: ERROR EXECUTING YOUR CODE
+---------------------------------
+2021-01-22 13:01:23.893618: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcudart.so.11.0&#39;; dlerror: libcudart.so.11.0: cannot open shared object file: No such file or directory
+2021-01-22 13:01:23.893651: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
+2021-01-22 13:01:35.452028: I tensorflow/compiler/jit/xla_cpu_device.cc:41] Not creating XLA devices, tf_xla_enable_xla_devices not set
+2021-01-22 13:01:35.480859: I tensorflow/stream_executor/platform/default/dso_loader.cc:49] Successfully opened dynamic library libcuda.so.1
+2021-01-22 13:01:35.510201: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:941] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2021-01-22 13:01:35.510915: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1720] Found device 0 with properties: 
+pciBusID: 0000:01:00.0 name: GeForce RTX 2080 computeCapability: 7.5
+coreClock: 1.8GHz coreCount: 46 deviceMemorySize: 7.79GiB deviceMemoryBandwidth: 417.23GiB/s
+2021-01-22 13:01:35.511048: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcudart.so.11.0&#39;; dlerror: libcudart.so.11.0: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511173: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcublas.so.11&#39;; dlerror: libcublas.so.11: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511275: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcublasLt.so.11&#39;; dlerror: libcublasLt.so.11: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511375: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcufft.so.10&#39;; dlerror: libcufft.so.10: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511475: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcurand.so.10&#39;; dlerror: libcurand.so.10: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511577: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcusolver.so.10&#39;; dlerror: libcusolver.so.10: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511676: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcusparse.so.11&#39;; dlerror: libcusparse.so.11: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511775: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library &#39;libcudnn.so.8&#39;; dlerror: libcudnn.so.8: cannot open shared object file: No such file or directory
+2021-01-22 13:01:35.511792: W tensorflow/core/common_runtime/gpu/gpu_device.cc:1757] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+2021-01-22 13:01:35.512106: I tensorflow/core/platform/cpu_feature_guard.cc:142] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2021-01-22 13:01:35.512692: I tensorflow/compiler/jit/xla_gpu_device.cc:99] Not creating XLA devices, tf_xla_enable_xla_devices not set
+2021-01-22 13:01:35.512720: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1261] Device interconnect StreamExecutor with strength 1 edge matrix:
+2021-01-22 13:01:35.512731: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1267]      
+Traceback (most recent call last):
+  File &quot;calling_script.py&quot;, line 24, in &lt;module&gt;
+    r = eval(&quot;jtlyyuby.{}(source_functions, source_variables, &#39;ai_teacher&#39;)&quot;.format(grader_function_name), namespace)
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
+  File &quot;/home/rlx/Dropbox/teaching/deep-learning/2021.DL/content/jtlyyuby.pye&quot;, line 56, in grader_03
+  File &quot;/home/rlx/Dropbox/teaching/deep-learning/2021.DL/content/jtlyyuby.pye&quot;, line 30, in t_get_double_derivatives
+    bIh6CfQV1skDLnA7iys10fKBuHN7zB64O81NwPKJmuzpA7HlL9gp9IomkNtlAJ4hbmgvQnvhRX3P
+  File &quot;/home/rlx/Dropbox/teaching/deep-learning/2021.DL/content/jtlyyuby.pye&quot;, line 55, in &lt;lambda&gt;
+    ------END SOURCEDEFENDER FILE ------
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
+NameError: name &#39;tf&#39; is not defined
+ (set session.debug=True for tracebacks)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TEACHER</span>
+<span class="c1"># --- CREATE or OVERWRITE STUDENTS NOTEBOOK --- </span>
+<span class="kn">import</span> <span class="nn">init</span>
+<span class="kn">from</span> <span class="nn">local.lib.rlxmoocapi</span> <span class="kn">import</span> <span class="n">utils</span>
+<span class="n">student_notebook_fname</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">convert_this_notebook_to_student</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<script type="application/javascript">IPython.notebook.save_checkpoint();</script><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>student notebook writen to &#39;U3 LAB 02 - Low level Tensorflow.ipynb&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "p38"
+        },
+        kernelOptions: {
+            kernelName: "p38",
+            path: "./content"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'p38'</script>
+
+              </div>
+              
+        
+        <div class='prev-next-bottom'>
+            
+
+        </div>
+        
+        </div>
+    </div>
+    <footer class="footer mt-5 mt-md-0">
+    <div class="container">
+      <p>
+        
+          By Raúl Ramos, Julián Arias / Universidad de Antioquia<br/>
+        
+            &copy; Copyright 2020.<br/>
+      </p>
+    </div>
+  </footer>
+</main>
+
+
+      </div>
+    </div>
+
+    
+  <script src="../_static/js/index.d3f166471bb80abb5163.js"></script>
+
+
+    
+    <!-- Google Analytics -->
+    <script>
+      window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
+      ga('create', 'UA-43235448-3', 'auto');
+      ga('set', 'anonymizeIp', true);
+      ga('send', 'pageview');
+    </script>
+    <script async src='https://www.google-analytics.com/analytics.js'></script>
+    <!-- End Google Analytics -->
+    
+  </body>
+</html>
